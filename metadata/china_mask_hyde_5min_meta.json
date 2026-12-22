@@ -1,0 +1,59 @@
+{
+  "grid": {
+    "nlat": 2160,
+    "nlon": 4320,
+    "dlat_deg": 0.08333329856395721,
+    "dlon_deg": 0.08333329856395721,
+    "lat_order": "descending north->south",
+    "lon_order": "ascending -180->180",
+    "pixel_rule": "cell center inside polygon (GDAL/rasterio all_touched=False, pixel-is-area)"
+  },
+  "mask_cell_count": 137476,
+  "total_cells": 9331200,
+  "earth_surface_area_km2_sphere_R6371.0088": 510065880.9728718,
+  "mask_area_km2_spherical": 9412576.966018867,
+  "mask_area_share_of_earth": 0.018453649454195666,
+  "mask_area_km2_epsg6933_entity_stats": 9412479.5208,
+  "geojson_source": "data/raw/china_mask/china_exclusion_mask.geojson",
+  "geojson_entities_used": [
+    {
+      "iso_a3": "CHN",
+      "name": "China"
+    },
+    {
+      "iso_a3": "HKG",
+      "name": "Hong Kong"
+    },
+    {
+      "iso_a3": "MAC",
+      "name": "Macao"
+    },
+    {
+      "iso_a3": "TWN",
+      "name": "Taiwan"
+    }
+  ],
+  "geojson_metadata": {
+    "description": "Unmodified Natural Earth geometries for CHN, HKG, MAC, TWN used as a reference exclusion mask. This is an exclusion mask for later raster masking only; it does not represent any position on boundaries and is not used to alter GTAMAP boundaries.",
+    "source": "Natural Earth 1:10m Admin 0 Countries v5.1.1",
+    "source_file": "ne_10m_admin_0_countries.shp",
+    "filter_field": "ISO_A3",
+    "selected_iso_a3": [
+      "CHN",
+      "HKG",
+      "MAC",
+      "TWN"
+    ],
+    "geometry_modified": false,
+    "note": "Exclusion mask reference only; no claim about boundaries; not for editing GTAMAP boundaries."
+  },
+  "china_policy": "Exclusion mask for CHN/HKG/MAC/TWN derived from unmodified Natural Earth 1:10m Admin 0 geometries. Used only for aggregate exclusion statistics; does not alter geometries and does not represent any boundary claim.",
+  "lat_min_row_centers": [
+    89.95825958251953,
+    -89.95833587646484
+  ],
+  "lon_min_max": [
+    -179.9583282470703,
+    179.95819091796875
+  ]
+}

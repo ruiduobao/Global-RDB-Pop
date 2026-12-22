@@ -8,7 +8,7 @@
   - `metadata/china_exclusion_mask.geojson`（CHN + HKG + MAC + TWN）
   - `metadata/china_exclusion_mask_chn_only.geojson`（仅 CHN）
 - 上游全球栅格（GHSL、WorldPop、HYDE、Kontur 等）原始文件含中国像元，保留为来源档案并明确标记 `china_in_upstream=1`。**任何对外服务层、网站瓦片、派生统计与发布表都必须先应用排除掩膜**，中国范围内像元置为 NoData，并在图例/说明中注明“中国另有更好数据，本图层不覆盖中国”。
-- 国家年度统计表保留全部行用于审计，并用 `exclude_china_flag=1` 标记 CHN/HKG/MAC/TWN；对外使用的 `wdi_population_excluding_china.csv` 已移除这些行。
+- 国家年度统计表保留全部行用于审计，并用 `exclude_china_flag=1` 标记 World Bank WDI 中实际存在的 CHN/HKG/MAC（各 34 行，共 102 行）；`TWN` 不在 World Bank API/CSV 中（0 行），未捏造；对外使用的 `wdi_population_excluding_china.csv` 已移除这些标记行。
 
 ## 原因
 

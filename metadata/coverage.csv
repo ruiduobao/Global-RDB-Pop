@@ -1,10 +1,15 @@
-source_id,years_available,time_step,resolution,collected_in_v0.1.0,china_handling,status
-ghsl_pop_r2023a_1km,1975-2030,5 years,1 km,none (partial only),excluded_from_project_use,gap_partial_download
-ghsl_pop_r2023a_100m,1975-2030,5 years,100 m,none (partial only),excluded_from_project_use,gap_partial_download
-worldpop_2000_2020_1km,2000-2020,1 year,1 km,none (partial only),excluded_from_project_use,gap_partial_download
-hyde_33_baseline,10000 BCE-2021; annual 1950-2021,1 year,5 arcmin,1992-2021 annual,excluded_from_project_use,collected
-kontur_population_20261201,2026-12-01 snapshot,single snapshot,400 m H3,2026-12-01,excluded_from_project_use,collected
-worldbank_wdi_population,1992-2025,1 year,national/aggregate,1992-2025,flagged/removed in excluding csv,collected
+source_id,years_available,time_step,resolution,collected_in_v0.2.0,china_handling,status
+hyde_33_baseline,10000 BCE-2023; annual 1950-2023,1 year,5 arcmin,1992-2023 annual,excluded_from_project_use; derived masked layer,collected
+hyde_china_excluded_derived,1992-2023,1 year,5 arcmin,1992-2023 stats + masked density NetCDF,CHN/HKG/MAC/TWN set to -9999 NoData,derived_verified
+worldpop_2000_2020_1km,2000-2020,1 year,1 km,"2000, 2010, 2020",excluded_from_project_use (mask required),collected
+worldpop_2015_2030_r2025a,2015-2030 (estimates/projections),1 year,1 km,2021-2024 (estimates/projections),excluded_from_project_use (mask required),collected
+kontur_population_20261201,2026-12-01 snapshot,single snapshot,400 m H3,2026-12-01,excluded_from_project_use (mask required),collected
+kontur_population_history,2020-2023 irregular,snapshots,400 m H3,none (metadata only),excluded_from_project_use if downloaded,not_downloaded_metadata_verified
+worldbank_wdi_population,1992-2025 total; 1992-2024 density,1 year,national/aggregate,1992-2025,CHN/HKG/MAC flagged/removed; TWN absent,collected
+un_wpp_2024,1950-2100,1 year,national/aggregate,none (metadata verified),not downloaded; exclude China if adopted,not_downloaded_metadata_verified
+ghsl_pop_r2023a_1km,1975-2030,5 years,1 km,"none (JRC outage, 0/12)",excluded_from_project_use,blocked_service_unavailable
+ghsl_pop_r2023a_100m,1975-2030,5 years,100 m,none (JRC outage),excluded_from_project_use,blocked_service_unavailable
 gpw_v411,2000-2020,5 years,30 arcsec,none,excluded_from_project_use,gap_access_blocked
 landscan_global,1998-present,1 year,1 km,none,not_adopted,gap_license_restricted
 meta_highres_pop_density,varies (unverified),snapshot,30 m,none,not_adopted,gap_access_unverified
+natural_earth_china_mask,static,static,1:10m vector,static masks + NPZ,exclusion mask only; geometry unmodified,collected

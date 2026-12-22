@@ -1,32 +1,41 @@
 # Global-RDB-Pop
 
-全球人口与人口密度数据项目（1992 年至今，中国除外）。本仓库是 [Global-RDB-GDP](https://github.com/ruiduobao/Global-RDB-GDP) 的姊妹项目，面向 `gtamap.org` 后续的人口与 GDP 联合展示。
+[中文入口](README.zh-CN.md)
 
-- 当前版本：**v0.1.0**（2026-12-22）
-- 数据窗口：**1992–至今**（不同来源实际年份不同，详见 [metadata/sources.csv](metadata/sources.csv) 与 [docs/coverage.md](docs/coverage.md)）
-- 空间范围：全球；**中国（CHN、HKG、MAC、TWN）不采用本项目的全球产品**，原因：锐多宝已有更好的中国人口数据，不用较差的全球产品覆盖或替代中国。
-- 大文件位置：Cloudflare R2 桶 `global-rdb-pop`（原始栅格与归档）；GitHub 只放元数据、说明、脚本和小型统计表。
-- 本轮未修改线上网站，未改 GTAMAP 显示的中国国界。
+Global population and population density data project (1992–present, **China excluded**). Sister project of [Global-RDB-GDP](https://github.com/ruiduobao/Global-RDB-GDP), preparing data and metadata for future population + GDP layers on `gtamap.org`.
 
-## 重要说明
+- Current version: **v0.2.0** (2026-12-22); previous **v0.1.0** retained in the separate R2 bucket `global-rdb-pop` (read-only).
+- Data window: **1992–present** (actual years differ by source; see [metadata/sources.csv](metadata/sources.csv) and [docs/coverage.md](docs/coverage.md)).
+- Spatial scope: global; **China (CHN, HKG, MAC, TWN) is NOT covered by these global products** — Ruiduobao already has better China population data, and global products must not overwrite or replace China.
+- Large data: Cloudflare R2 bucket **`global-rdb-pop-v0-2-0`** (new independent bucket for v0.2.0). GitHub holds metadata, docs, scripts and small tables only.
+- No online website was modified; GTAMAP China border was not changed.
 
-1. 上游全球人口栅格（GHSL、WorldPop、HYDE、Kontur 等）在原始文件中包含中国。本仓库把它们作为来源档案记录；项目的数据使用与后续发布层必须应用 [docs/china-exclusion.md](docs/china-exclusion.md) 的排除掩膜，不得用全球产品覆盖中国。
-2. 人口栅格多为**人口数（population count）**而非密度。密度可由人口数 ÷ 像元面积得到；HYDE 同时提供 `population_density`。字段和单位见 [docs/methods.md](docs/methods.md)。
-3. 1992–1999 年没有公开可再分发的 100m/1km 逐年全球人口栅格；该时段最细的公开可再分发产品是 GHSL GHS-POP 的 1990/1995 五年 epoch（100m/1km）和 HYDE 3.3 的逐年约 5 arcmin 栅格。完整缺口见 [docs/gaps-and-next-steps.md](docs/gaps-and-next-steps.md)。
-4. LandScan 因许可不允许再分发，只登记元数据，不下载、不上传。
+## v0.2.0 data status
 
-## 快速入口
+**Collected and verified**
+- **HYDE 3.3 baseline** (5 arcmin; **1992–2023 annual**, corrected from v0.1.0's misread 1992–2021; 2023 is latest release year and may be model-estimated) — population + population density NetCDF.
+- **HYDE China-excluded derived layer** (1992–2023): annual world/China/excluding-China statistics CSV + density NetCDF with China masked to NoData (-9999).
+- **WorldPop Global 2000–2020 1km Aggregated (unconstrained, DOI 10.5258/SOTON/WP00647)**: 2000, 2010, 2020 GeoTIFFs (1 km, 43200×18720, float32, WGS84), verified size/TIFF/SHA-256.
+- **WorldPop Global2 2015–2030 R2025A v1 1km constrained (alpha, DOI 10.5258/SOTON/WP00845)**: 2021–2024 annual estimates/projections aligned to UN WPP 2024 (NOT census observations).
+- **Kontur Population 2026-12-01** (400 m H3 single snapshot, CC BY).
+- **World Bank WDI** national annual total population 1992–2025 and population density 1992–2024 (2025 density all null; CHN/HKG/MAC flagged and removed, TWN absent in source and not fabricated).
+- **Natural Earth 1:10m Admin 0 China exclusion mask** (CHN/HKG/MAC/TWN, geometry unmodified).
 
-- [中文说明](README.zh-CN.md)
-- [数据来源与许可](docs/sources.md)、[DATA_LICENSES.md](DATA_LICENSES.md)
-- [方法与单位](docs/methods.md)
-- [中国排除规则](docs/china-exclusion.md)
-- [覆盖与缺口](docs/coverage.md)、[缺口与下一步](docs/gaps-and-next-steps.md)
-- [R2 存储布局与同步](docs/r2-layout.md)
-- [版本规则](docs/versioning.md)
-- [接入 gtamap.org 方案](docs/gtamap-integration.md)
-- [机器可读来源表](metadata/sources.csv)、[收集清单](metadata/collection_manifest.json)、[R2 对象清单](metadata/r2_manifest.csv)、[国家年度统计](metadata/wdi_population_1992_2025.csv)
+**Gaps (documented, not fabricated)**
+- **JRC GHSL GHS-POP R2023A 1km/100m**: JRC official FTP is temporarily unavailable (301→403 HTML 919 B, “temporarily unavailable until 4 January”); 0/12 files downloaded. Retry after 2027-01-04.
+- WorldPop 2000–2020 years 2001–2019; WorldPop 100m global mosaic (~70–75 GB/year).
+- CIESIN SEDAC GPW v4.11 (SEDAC TLS unreachable).
+- ORNL LandScan (license restricts redistribution; metadata only).
+- Meta Data for Good 30m (access/terms unverified); UN WPP 2024, Kontur historical snapshots (metadata verified, not downloaded).
 
-## 许可
+## Read next
 
-仓库代码目前不额外授予许可。各来源数据按各自许可使用与署名，见 [DATA_LICENSES.md](DATA_LICENSES.md)。本仓库不包含任何密钥或令牌。
+- [Data sources](docs/sources.md), [DATA_LICENSES.md](DATA_LICENSES.md), [correction log](metadata/correction_log.json), [QA report](metadata/qa_report.json)
+- [Methods and units](docs/methods.md), [China exclusion](docs/china-exclusion.md)
+- [Coverage](docs/coverage.md), [gaps and next steps](docs/gaps-and-next-steps.md)
+- [R2 layout and new-bucket policy](docs/r2-layout.md), [versioning](docs/versioning.md), [gtamap.org integration plan](docs/gtamap-integration.md)
+- [Collection manifest](metadata/collection_manifest.json), [sources.csv](metadata/sources.csv), [coverage.csv](metadata/coverage.csv), [R2 manifest](metadata/r2_manifest.csv), [HYDE China-excluded stats](metadata/hyde_excl_china_stats_1992_2023.csv)
+
+## License
+
+Repository code is not granted an additional license at this time. Source data follow their respective licenses and attribution requirements; see [DATA_LICENSES.md](DATA_LICENSES.md). This repository contains no keys or tokens.

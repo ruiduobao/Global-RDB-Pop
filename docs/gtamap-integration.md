@@ -10,10 +10,10 @@
 
 ## 2. 人口数据组织建议
 
-R2 桶 `global-rdb-pop`（本轮已创建，私有）建议按版本与用途分层：
+R2 桶（每个版本独立桶，旧桶只读保留）：v0.1.0 在 `global-rdb-pop`；v0.2.0 在 `global-rdb-pop-v0-2-0`。建议按版本与用途分层：
 
 ```
-v0.1.0/
+v0.2.0/
   upstream/...                 # 原始归档（含中国像元；不直接对外）
   derived/pop/
     ghsl_1km/YYYY/*.tif        # 中国已置 NoData 的 COG（EPSG:54009）
@@ -36,7 +36,7 @@ CURRENT.json                   # 当前版本指针
 
 1. **本地构建与 QA**：更新 `metadata/sources.csv`、`collection_manifest.json`、`coverage.csv`、`r2_manifest.csv`；运行 `scripts/qa_check.py` 与 `scripts/verify_manifest.py`；生成中国排除后的派生 COG/瓦片；记录纠错日志。
 2. **GitHub**：提交到 `ruiduobao/Global-RDB-Pop`，打标签 `vX.Y.Z`，创建 GitHub Release（说明 + 小型 manifest/checksums 附件）；不把大栅格或密钥放入 Git。
-3. **Cloudflare R2**：`python3 scripts/r2_sync.py upload --prefix vX.Y.Z/...` 上传派生数据与元数据；回读校验字节数/SHA-256；更新 `CURRENT.json`；旧版本保留用于回滚。
+3. **Cloudflare R2**：每个新版本新建独立桶（例如 `global-rdb-pop-vX.Y.Z`），用 `python3 scripts/r2_sync.py --bucket global-rdb-pop-vX.Y.Z upload --prefix vX.Y.Z/...` 上传该版本完整派生数据与元数据；回读校验；旧桶与旧对象永久保留、绝不覆盖/删除（回滚只需将网站清单指向旧版本桶）。
 4. **gtamap.org**：在 GTAMAP 仓库新分支更新人口图层清单/前端入口（只引用新版本 `CURRENT.json` 指向的 `derived/`），提交 PR 并人工审核后由 GTAMAP 维护者部署；部署前验证中国范围无数据、中国国界几何未变、缓存版本号更新；回滚时把 `CURRENT.json` 指回旧版本。
 5. **通知/文档**：更新 `CHANGELOG.md` 与网站说明；保留每源许可与署名。
 

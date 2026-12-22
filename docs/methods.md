@@ -11,7 +11,8 @@
 ## 坐标系与像元面积
 
 - **GHSL GHS-POP R2023A**：Mollweide 等积投影（EPSG:54009）。100m 与 1km 产品像元面积固定（约 0.01 km² / 1 km²），可直接换算密度。
-- **WorldPop 1km**：WGS84 经纬度（EPSG:4326），1km 产品约 30 arcsec；像元面积随纬度变化，计算密度需用球面像元面积。
+- **WorldPop 2000–2020 1km（unconstrained）**：WGS84 经纬度（EPSG:4326），43200×18720，float32；像元面积随纬度变化，计算密度需用球面像元面积。
+- **WorldPop R2025A v1 1km constrained**：WGS84（EPSG:4326），alpha 公开版，年度估计/投影（与 UN WPP 2024 对齐），不是普查实测；与 Global_2000_2020 属不同版本，不得无说明混用。
 - **HYDE 3.3**：地理经纬度网格（约 5 arcmin），密度字段以数据自带 `population_density` 为准；使用前以 NetCDF 元数据核实单位。
 - **Kontur**：H3 六边形（400m 级），字段为六边形人口数；密度需除以六边形面积。
 
@@ -22,7 +23,7 @@
 ## 统计表口径
 
 - World Bank WDI `EN.POP.DNST`：人口密度（人/km² 陆地面积）；`SP.POP.TOTL`：总人口。保留 World Bank 原始 `countryiso3code`，用国家元数据区分国家与聚合区域。
-- 中国及相关经济体（CHN、HKG、MAC、TWN）保留审计行并标记 `exclude_china_flag=1`；对外 CSV 移除。
+- 中国及相关经济体（CHN、HKG、MAC）保留审计行并标记 `exclude_china_flag=1`（各 34 行，共 102 行）；`TWN` 不在 World Bank WDI API/CSV 中（0 行），未捏造。对外 CSV 已移除标注行。
 
 ## 禁止事项
 
