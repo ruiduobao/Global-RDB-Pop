@@ -1,0 +1,30 @@
+# Local data, caches and logs
+/data/
+/downloads/
+/raw/
+/processed/
+/agent_runs/
+*.tif
+*.tiff
+*.nc
+*.zip
+*.gz
+*.gpkg
+*.part
+*.log
+
+# Credentials and local config
+.env
+.env.*
+*.private
+*.pem
+*.key
+*secret*
+*token*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

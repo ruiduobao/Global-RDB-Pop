@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-22T11:02:30Z",
+  "checks": [
+    {
+      "name": "wdi_row_count",
+      "expected": 9044,
+      "actual": 9044,
+      "ok": true
+    },
+    {
+      "name": "wdi_years_1992_2025",
+      "ok": true
+    },
+    {
+      "name": "wdi_duplicate_iso3_year",
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "wdi_china_flag_codes",
+      "actual": [
+        "CHN",
+        "HKG",
+        "MAC"
+      ],
+      "expected": [
+        "CHN",
+        "HKG",
+        "MAC"
+      ],
+      "ok": true
+    },
+    {
+      "name": "wdi_excluding_csv_has_no_china_codes",
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "wdi_2025_null_population_total",
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "name": "wdi_2025_density_all_null",
+      "actual": 266,
+      "ok": true
+    },
+    {
+      "name": "wdi_negative_population",
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "hyde_population_md5",
+      "expected": "3c2fbc318a7016a1cae8c35f81ce044d",
+      "actual": "3c2fbc318a7016a1cae8c35f81ce044d",
+      "ok": true
+    },
+    {
+      "name": "hyde_density_md5",
+      "expected": "6259bc8fbdd425787f8bc1dfcb87381c",
+      "actual": "6259bc8fbdd425787f8bc1dfcb87381c",
+      "ok": true
+    },
+    {
+      "name": "kontur_bytes",
+      "expected": 2645955734,
+      "actual": 2645955734,
+      "ok": true
+    }
+  ],
+  "corrections": [
+    "Subagent downloads interrupted by model usage limit; partial GHSL/WorldPop files were detected by size and excluded from the collection manifest instead of being reported as complete.",
+    "HYDE NetCDF global attribute says CC BY 3.0 while Zenodo mirror metadata says CC BY 4.0; both recorded, conservative CC BY 3.0 used.",
+    "HYDE 3.3 baseline last time step decodes to 2021-12-25; corrected coverage to 1992-2021 (not 2023).",
+    "Kontur HDX API license_id=cc-by (not explicitly CC BY 4.0); recorded exact API wording.",
+    "World Bank WDI does not contain TWN; only CHN/HKG/MAC are flagged (102 rows). TWN is not fabricated.",
+    "Initial note said 34 null population_total rows in 2025; re-check showed all 34 nulls are aggregate XY (one per year) and 2025 has only 1 null. Corrected. Also discovered WDI population_density is null for all 266 entities in 2025 (and 52 in 2024), so density usable years are 1992-2024, not 2025; corrected sources.csv and docs.",
+    "GPW v4.11 download failed due to TLS failure to sedac.ciesin.columbia.edu; recorded as gap, not fabricated."
+  ]
+}

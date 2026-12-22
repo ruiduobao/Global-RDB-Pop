@@ -1,0 +1,10 @@
+source_id,years_available,time_step,resolution,collected_in_v0.1.0,china_handling,status
+ghsl_pop_r2023a_1km,1975-2030,5 years,1 km,none (partial only),excluded_from_project_use,gap_partial_download
+ghsl_pop_r2023a_100m,1975-2030,5 years,100 m,none (partial only),excluded_from_project_use,gap_partial_download
+worldpop_2000_2020_1km,2000-2020,1 year,1 km,none (partial only),excluded_from_project_use,gap_partial_download
+hyde_33_baseline,10000 BCE-2021; annual 1950-2021,1 year,5 arcmin,1992-2021 annual,excluded_from_project_use,collected
+kontur_population_20261201,2026-12-01 snapshot,single snapshot,400 m H3,2026-12-01,excluded_from_project_use,collected
+worldbank_wdi_population,1992-2025,1 year,national/aggregate,1992-2025,flagged/removed in excluding csv,collected
+gpw_v411,2000-2020,5 years,30 arcsec,none,excluded_from_project_use,gap_access_blocked
+landscan_global,1998-present,1 year,1 km,none,not_adopted,gap_license_restricted
+meta_highres_pop_density,varies (unverified),snapshot,30 m,none,not_adopted,gap_access_unverified
